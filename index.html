@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surya | Animated Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{
+      background:#0b0f1a;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    /* Floating Gradient Background */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:radial-gradient(circle at 20% 20%, #4f46e5, transparent 40%),
+                 radial-gradient(circle at 80% 80%, #22d3ee, transparent 40%);
+      z-index:-1;
+      animation:floatBg 15s linear infinite alternate;
+    }
+    @keyframes floatBg{
+      from{transform:translateY(0)}
+      to{transform:translateY(-80px)}
+    }
+
+    /* Header */
+    header{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      gap:15px;
+    }
+    header h1{
+      font-size:3.5rem;
+      animation:fadeDown 1.5s ease;
+    }
+    header span{color:#38bdf8}
+    header p{
+      max-width:600px;
+      opacity:.85;
+      animation:fadeUp 2s ease;
+    }
+
+    .btn{
+      margin-top:20px;
+      padding:12px 28px;
+      border-radius:30px;
+      background:linear-gradient(135deg,#6366f1,#22d3ee);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      transition:.3s;
+    }
+    .btn:hover{transform:scale(1.05)}
+
+    /* Sections */
+    section{
+      padding:80px 10%;
+    }
+    h2{
+      font-size:2.4rem;
+      margin-bottom:30px;
+      text-align:center;
+    }
+
+    /* About */
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+    .card{
+      background:rgba(255,255,255,0.05);
+      border-radius:20px;
+      padding:30px;
+      backdrop-filter:blur(15px);
+      transition:.4s;
+    }
+    .card{
+      background:rgba(255,255,255,0.05);
+      border-radius:20px;
+      padding:30px;
+      backdrop-filter:blur(15px);
+      transition:transform .15s ease, box-shadow .15s ease;
+      transform-style:preserve-3d;
+    }
+    .card:hover{box-shadow:0 30px 70px rgba(0,0,0,.45)}
+
+    /* Skills */
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:20px;
+    }
+    .skill{
+      padding:20px;
+      text-align:center;
+      border-radius:18px;
+      background:rgba(255,255,255,0.07);
+      animation:pop 1s ease;
+    }
+    @keyframes pop{
+      from{transform:scale(.8);opacity:0}
+      to{transform:scale(1);opacity:1}
+    }
+
+    /* Timeline */
+    .timeline{
+      position:relative;
+      max-width:800px;
+      margin:auto;
+    }
+    .timeline::before{
+      content:"";
+      position:absolute;
+      left:50%;
+      width:3px;
+      height:100%;
+      background:#38bdf8;
+    }
+    .time-item{
+      width:50%;
+      padding:20px;
+      position:relative;
+    }
+    .time-item.left{left:0;text-align:right}
+    .time-item.right{left:50%}
+    .time-item::after{
+      content:"";
+      position:absolute;
+      top:25px;
+      width:14px;height:14px;
+      background:#38bdf8;
+      border-radius:50%;
+    }
+    .left::after{right:-7px}
+    .right::after{left:-7px}
+
+    /* Footer */
+    footer{
+      text-align:center;
+      padding:30px;
+      opacity:.7;
+    }
+
+    /* Animations */
+    @keyframes fadeDown{
+      from{opacity:0;transform:translateY(-40px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(40px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @media(max-width:900px){
+      .about{grid-template-columns:1fr}
+      .timeline::before{left:20px}
+      .time-item{width:100%;left:0;padding-left:50px;text-align:left}
+      .time-item::after{left:13px}
+    }
+  /* Scroll Reveal */
+    .reveal{opacity:0;transform:translateY(60px);transition:1s ease}
+    .reveal.active{opacity:1;transform:translateY(0)}
+
+    /* Toggle */
+    .toggle{
+      position:fixed;top:20px;right:20px;z-index:10;
+      background:rgba(255,255,255,0.1);
+      padding:10px 16px;border-radius:20px;cursor:pointer
+    }
+  /* Skill Bars */
+.bar{margin-top:10px;height:8px;background:rgba(255,255,255,0.15);border-radius:10px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#6366f1);animation:fill 2s forwards}
+.bar span{width:var(--w)}
+@keyframes fill{from{width:0}}
+
+/* Typing Animation */
+#typing{min-height:28px;font-size:1.1rem;opacity:.9}
+
+/* Scroll Progress Bar */
+#scrollProgress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#38bdf8,#6366f1);z-index:999}
+
+/* Focus accessibility */
+a:focus,button:focus{outline:2px dashed #38bdf8;outline-offset:4px}
+
+</style>
+</head>
+<body>
+<div id="scrollProgress"></div>
+<div class="toggle" onclick="toggleMode()">🌗 Mode</div>
+
+<header>
+  <h1>Hi, I'm <span>Surya</span></h1>
+  <p id="typing"></p>
+  <a href="#about" class="btn">Explore Portfolio</a>
+</header>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="about">
+    <div class="card">
+      <p>
+        Enthusiastic Computer Science graduate from Andhra Pradesh with strong fundamentals in software development.
+        I spent the last year sharpening my skills through self-learning, internships, and hands-on projects.
+      </p>
+    </div>
+    <div class="card">
+      <p>
+        I enjoy creating user-friendly applications with smooth animations and modern UI.
+        My goal is to grow as a full‑stack developer in a dynamic IT environment.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Skills</h2>
+  <div class="skills">
+  <div class="skill">Python<div class="bar"><span style="--w:85%"></span></div></div>
+  <div class="skill">Java<div class="bar"><span style="--w:70%"></span></div></div>
+  <div class="skill">HTML & CSS<div class="bar"><span style="--w:90%"></span></div></div>
+  <div class="skill">SQL<div class="bar"><span style="--w:75%"></span></div></div>
+  <div class="skill">Git & Version Control<div class="bar"><span style="--w:65%"></span></div></div>
+  <div class="skill">Data Analytics (Basics)<div class="bar"><span style="--w:60%"></span></div></div>
+</div>
+</section>
+
+<section class="reveal">
+  <h2>Education</h2>
+  <div class="timeline">
+    <div class="time-item left">
+      <div class="card">
+        <h3>B.Tech – Computer Science</h3>
+        <p>Amrita Sai Institute Of Science & Technology<br>CGPA: 7.58 (2020–2024)</p>
+      </div>
+    </div>
+    <div class="time-item right">
+      <div class="card">
+        <h3>Intermediate (12th)</h3>
+        <p>Narayana Junior College<br>CGPA: 6.71</p>
+      </div>
+    </div>
+    <div class="time-item left">
+      <div class="card">
+        <h3>SSC (10th)</h3>
+        <p>Vani High School<br>CGPA: 8.5</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Certifications</h2>
+  <div class="skills">
+    <div class="skill">NPTEL – Internet of Things</div>
+    <div class="skill">Python Full Stack – BrainOvision</div>
+    <div class="skill">AI Internship</div>
+    <div class="skill">Cyber Security Course</div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Contact</h2>
+  <div class="skills">
+    <div class="skill">Andhra Pradesh, India</div>
+    <div class="skill">vuddantisurya@gmail.com</div>
+    <div class="skill">LinkedIn Profile</div>
+  </div>
+  <div style="text-align:center;margin-top:40px">
+    <a href="resume.pdf" class="btn">Download Resume</a>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Projects</h2>
+  <div class="skills">
+    <div class="skill">AI Mini Assistant<br><small>Python, NLP</small></div>
+    <div class="skill">Interactive Web App<br><small>HTML, CSS, JS</small></div>
+    <div class="skill">Portfolio Website<br><small>UI/UX, Animations</small></div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Surya | Designed with Motion & Passion
+</footer>
+
+<script>
+// Typing Animation
+const text="Computer Science Graduate | Aspiring Software Developer | Passionate about clean & interactive UI";
+let i=0;
+const typing=document.getElementById('typing');
+(function type(){
+  if(i<text.length){typing.textContent+=text.charAt(i++);setTimeout(type,40)}
+})();
+
+// Scroll Reveal
+const reveals=document.querySelectorAll('.reveal');
+window.addEventListener('scroll',()=>{
+  reveals.forEach(r=>{
+    if(r.getBoundingClientRect().top<window.innerHeight-100){r.classList.add('active')}
+  })
+
+  // Scroll Progress
+  const scrolled=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  document.getElementById('scrollProgress').style.width=scrolled+'%';
+});
+
+// Dark Light Toggle
+let dark=true;
+function toggleMode(){
+  dark=!dark;
+  document.body.style.background=dark?'#0b0f1a':'#f4f4f5';
+  document.body.style.color=dark?'#fff':'#111';
+}
+
+// Keyboard Navigation
+const sections=[...document.querySelectorAll('section')];
+let index=0;
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){index=Math.min(index+1,sections.length-1);sections[index].scrollIntoView({behavior:'smooth'})}
+  if(e.key==='ArrowUp'){index=Math.max(index-1,0);sections[index].scrollIntoView({behavior:'smooth'})}
+});
+
+// 3D Parallax Cards
+const cards=document.querySelectorAll('.card');
+cards.forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2;
+    const y=e.clientY-r.top-r.height/2;
+    card.style.transform=`rotateX(${-y/18}deg) rotateY(${x/18}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='rotateX(0) rotateY(0)'});
+});
+</script>
+</body>
+</html>
